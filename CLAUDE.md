@@ -30,7 +30,7 @@ React 19 + Vite の単一ページのお問い合わせフォーム。TypeScript
 | `src/lib/contact.js` | 初期値、前後の空白の除去、入力チェック(React に依存しない純粋関数) |
 | `src/lib/submitContact.js` | 送信処理(モック) |
 
-画面コンポーネントは state を持たず、値とイベントハンドラーを props で受け取る。スタイルはすべて `src/App.css` にある。
+画面コンポーネントは state を持たず、値とイベントハンドラーを props で受け取る。フォームのスタイルは `src/App.css`、ページ全体のスタイルは `src/index.css` にある。
 
 ### 画面遷移
 

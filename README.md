@@ -54,7 +54,7 @@ npm run dev
 ```text
 .
 ├── index.html                # HTML の雛形
-├── public/                   # そのまま配信する静的ファイル
+├── public/                   # そのまま配信する静的ファイル(ファビコン)
 ├── src/
 │   ├── main.jsx              # エントリーポイント
 │   ├── App.jsx               # state の管理と画面の切り替え
@@ -62,7 +62,6 @@ npm run dev
 │   ├── App.test.jsx          # 画面の表示と操作のテスト
 │   ├── index.css             # ページ全体のスタイル
 │   ├── setupTests.js         # テストの共通設定
-│   ├── assets/               # 画像
 │   ├── components/
 │   │   ├── ContactForm.jsx   # 入力画面
 │   │   ├── ConfirmView.jsx   # 確認画面
