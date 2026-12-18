@@ -12,6 +12,16 @@ const nameField = () => screen.getByLabelText(/お名前/)
 const emailField = () => screen.getByLabelText(/メールアドレス/)
 const messageField = () => screen.getByLabelText(/お問い合わせ内容/)
 
+// 前後に空白や改行を付けた入力。取り除くと VALID_INPUT と同じ値になる
+const PADDED_INPUT = Object.freeze({
+  name: ` ${VALID_INPUT.name}\u3000`,
+  email: ` ${VALID_INPUT.email} `,
+  message: `\n${VALID_INPUT.message}\n`,
+})
+
+// getByText は既定で前後の空白を無視するため、空白も含めて完全一致で取得する
+const getByExactText = (text) => screen.getByText(text, { normalizer: (value) => value })
+
 const heading = (name) => screen.getByRole('heading', { name })
 const clickButton = (name) => fireEvent.click(screen.getByRole('button', { name }))
 
@@ -144,6 +154,27 @@ describe('App', () => {
       expect(screen.getByText(VALID_INPUT.message)).toBeInTheDocument()
     })
 
+    test('前後に空白や改行を付けて確認画面へ進むと、取り除いた値が表示される', () => {
+      render(<App />)
+
+      goToConfirm(PADDED_INPUT)
+
+      expect(getByExactText(VALID_INPUT.name)).toBeInTheDocument()
+      expect(getByExactText(VALID_INPUT.email)).toBeInTheDocument()
+      expect(getByExactText(VALID_INPUT.message)).toBeInTheDocument()
+    })
+
+    test('前後に空白や改行を付けて確認画面から戻ると、入力したままの値が残る', () => {
+      render(<App />)
+      goToConfirm(PADDED_INPUT)
+
+      clickButton('戻る')
+
+      expect(nameField()).toHaveValue(PADDED_INPUT.name)
+      expect(emailField()).toHaveValue(PADDED_INPUT.email)
+      expect(messageField()).toHaveValue(PADDED_INPUT.message)
+    })
+
     test('検証エラーのとき、入力値が残る', () => {
       render(<App />)
 
@@ -236,11 +267,7 @@ describe('App', () => {
       const logSpy = mockConsoleLog()
       render(<App />)
 
-      goToComplete({
-        name: ` ${VALID_INPUT.name}\u3000`,
-        email: ` ${VALID_INPUT.email} `,
-        message: `\n${VALID_INPUT.message}\n`,
-      })
+      goToComplete(PADDED_INPUT)
 
       expect(logSpy).toHaveBeenCalledExactlyOnceWith('送信データ:', VALID_INPUT)
     })

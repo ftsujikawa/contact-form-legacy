@@ -12,11 +12,15 @@ function App() {
   const [isConfirm, setIsConfirm] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
+  // 判定・確認画面の表示・送信には、前後の空白を取り除いた値を使う
+  const trimmedName = name.trim();
+  const trimmedEmail = email.trim();
+  const trimmedMessage = message.trim();
+
   const validate = () => {
     let newErrors = {};
 
-    // 名前のバリデーション(前後の空白は文字数に含めない)
-    const trimmedName = name.trim();
+    // 名前のバリデーション
     if (!trimmedName) {
       newErrors.name = '名前を入力してください';
     } else if (trimmedName.length < 2) {
@@ -25,16 +29,14 @@ function App() {
       newErrors.name = '名前は50文字以内で入力してください';
     }
 
-    // メールのバリデーション(前後の空白は除いて判定する)
-    const trimmedEmail = email.trim();
+    // メールのバリデーション
     if (!trimmedEmail) {
       newErrors.email = 'メールアドレスを入力してください';
     } else if (!EMAIL_PATTERN.test(trimmedEmail)) {
       newErrors.email = '正しいメールアドレスを入力してください';
     }
 
-    // メッセージのバリデーション(前後の空白は文字数に含めない)
-    const trimmedMessage = message.trim();
+    // メッセージのバリデーション
     if (!trimmedMessage) {
       newErrors.message = 'お問い合わせ内容を入力してください';
     } else if (trimmedMessage.length < 10) {
@@ -59,11 +61,11 @@ function App() {
   };
 
   const handleSubmit = () => {
-    // 送信処理（モック）。前後の空白を取り除いた値を送信する
+    // 送信処理（モック）
     console.log('送信データ:', {
-      name: name.trim(),
-      email: email.trim(),
-      message: message.trim(),
+      name: trimmedName,
+      email: trimmedEmail,
+      message: trimmedMessage,
     });
     setIsSubmitted(true);
   };
@@ -94,15 +96,15 @@ function App() {
         <h1>入力内容の確認</h1>
         <div className="confirm-item">
           <label>お名前</label>
-          <p>{name}</p>
+          <p>{trimmedName}</p>
         </div>
         <div className="confirm-item">
           <label>メールアドレス</label>
-          <p>{email}</p>
+          <p>{trimmedEmail}</p>
         </div>
         <div className="confirm-item">
           <label>お問い合わせ内容</label>
-          <p>{message}</p>
+          <p>{trimmedMessage}</p>
         </div>
         <div className="button-group">
           <button type="button" onClick={handleBack} className="back-button">戻る</button>
