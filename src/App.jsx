@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import './App.css';
 
+// 「ローカル部@ドメイン」の形式で、ドメインは . で区切られた2つ以上の部分からなること
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
+
 function App() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -12,21 +15,20 @@ function App() {
   const validate = () => {
     let newErrors = {};
 
-    // 名前のバリデーション
-    if (!name) {
+    // 名前のバリデーション(前後の空白は文字数に含めない)
+    const trimmedName = name.trim();
+    if (!trimmedName) {
       newErrors.name = '名前を入力してください';
-    } else if (name.length < 2) {
+    } else if (trimmedName.length < 2) {
       newErrors.name = '名前は2文字以上で入力してください';
-    } else if (name.length > 50) {
+    } else if (trimmedName.length > 50) {
       newErrors.name = '名前は50文字以内で入力してください';
     }
 
     // メールのバリデーション
-    if (!email) {
+    if (!email.trim()) {
       newErrors.email = 'メールアドレスを入力してください';
-    } else if (email.indexOf('@') === -1) {
-      newErrors.email = '正しいメールアドレスを入力してください';
-    } else if (email.indexOf('.') === -1) {
+    } else if (!EMAIL_PATTERN.test(email)) {
       newErrors.email = '正しいメールアドレスを入力してください';
     }
 
