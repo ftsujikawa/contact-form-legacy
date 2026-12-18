@@ -32,12 +32,13 @@ function App() {
       newErrors.email = '正しいメールアドレスを入力してください';
     }
 
-    // メッセージのバリデーション
-    if (!message) {
+    // メッセージのバリデーション(前後の空白は文字数に含めない)
+    const trimmedMessage = message.trim();
+    if (!trimmedMessage) {
       newErrors.message = 'お問い合わせ内容を入力してください';
-    } else if (message.length < 10) {
+    } else if (trimmedMessage.length < 10) {
       newErrors.message = 'お問い合わせ内容は10文字以上で入力してください';
-    } else if (message.length > 1000) {
+    } else if (trimmedMessage.length > 1000) {
       newErrors.message = 'お問い合わせ内容は1000文字以内で入力してください';
     }
 
