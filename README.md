@@ -15,7 +15,7 @@ React 19 と Vite で作った、単一ページのお問い合わせフォー�
 
 ```bash
 # リポジトリを取得
-git clone https://github.com/tomada1114/contact-form-legacy.git
+git clone https://github.com/ftsujikawa/contact-form-legacy.git
 cd contact-form-legacy
 
 # 依存パッケージをインストール
