@@ -23,6 +23,11 @@ export function trimContact({ name, email, message }) {
   return { name: name.trim(), email: email.trim(), message: message.trim() };
 }
 
+/**
+ * 名前のエラー文言を返す。未入力と文字数を確認する。
+ * @param {string} name 前後の空白を取り除いた値
+ * @returns {string | null} エラー文言。問題がなければ null
+ */
 function getNameError(name) {
   if (!name) return '名前を入力してください';
   if (name.length < NAME_MIN_LENGTH) return `名前は${NAME_MIN_LENGTH}文字以上で入力してください`;
@@ -30,12 +35,22 @@ function getNameError(name) {
   return null;
 }
 
+/**
+ * メールアドレスのエラー文言を返す。未入力と形式を確認する。
+ * @param {string} email 前後の空白を取り除いた値
+ * @returns {string | null} エラー文言。問題がなければ null
+ */
 function getEmailError(email) {
   if (!email) return 'メールアドレスを入力してください';
   if (!EMAIL_PATTERN.test(email)) return '正しいメールアドレスを入力してください';
   return null;
 }
 
+/**
+ * お問い合わせ内容のエラー文言を返す。未入力と文字数を確認する。
+ * @param {string} message 前後の空白を取り除いた値
+ * @returns {string | null} エラー文言。問題がなければ null
+ */
 function getMessageError(message) {
   if (!message) return 'お問い合わせ内容を入力してください';
   if (message.length < MESSAGE_MIN_LENGTH) return `お問い合わせ内容は${MESSAGE_MIN_LENGTH}文字以上で入力してください`;

@@ -1,4 +1,13 @@
-// 確認画面
+/** @typedef {import('../lib/contact').Contact} Contact */
+
+/**
+ * 確認画面。渡された値をそのまま表示する。
+ *
+ * @param {object} props
+ * @param {Contact} props.contact 送信する値。表示と送信内容を一致させるため、前後の空白を取り除いたものを渡す
+ * @param {() => void} props.onBack 「戻る」で呼ばれる
+ * @param {() => void} props.onSubmit 「送信する」で呼ばれる
+ */
 function ConfirmView({ contact, onBack, onSubmit }) {
   return (
     <div className="container">

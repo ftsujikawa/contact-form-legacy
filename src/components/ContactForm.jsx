@@ -1,5 +1,20 @@
-// 入力画面
+/** @typedef {import('../lib/contact').Contact} Contact */
+/** @typedef {import('../lib/contact').ContactErrors} ContactErrors */
+
+/**
+ * 入力画面。入力値もエラーも自身では保持せず、props で受け取ったものを表示する。
+ *
+ * @param {object} props
+ * @param {Contact} props.values 入力欄に表示する値(前後の空白も含む、入力されたままの値)
+ * @param {ContactErrors} props.errors 項目ごとのエラー文言。エラーのない項目は含まない
+ * @param {(field: keyof Contact, value: string) => void} props.onChange 入力値が変わるたびに呼ばれる
+ * @param {() => void} props.onSubmit 「確認画面へ」で呼ばれる。入力チェックは呼び出し側で行う
+ */
 function ContactForm({ values, errors, onChange, onSubmit }) {
+  /**
+   * ページの再読み込みを防ぎ、送信されたことを親に伝える。
+   * @param {import('react').FormEvent<HTMLFormElement>} e
+   */
   const handleSubmit = (e) => {
     e.preventDefault();
     onSubmit();
