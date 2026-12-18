@@ -71,7 +71,7 @@ npm run dev
 │       ├── contact.js        # 初期値、前後の空白の除去、入力チェック
 │       ├── contact.test.js   # 入力チェックと空白の除去のテスト
 │       └── submitContact.js  # 送信処理(モック)
-├── CLAUDE.md                 # Claude Code 向けの説明とテストルール
+├── CLAUDE.md                 # Claude Code 向けの説明と、テスト・ドキュメントのルール
 ├── eslint.config.js          # ESLint の設定
 ├── vite.config.js            # Vite と Vitest の設定
 └── package.json              # 依存パッケージとコマンドの定義
