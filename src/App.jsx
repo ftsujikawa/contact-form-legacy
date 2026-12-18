@@ -25,10 +25,11 @@ function App() {
       newErrors.name = '名前は50文字以内で入力してください';
     }
 
-    // メールのバリデーション
-    if (!email.trim()) {
+    // メールのバリデーション(前後の空白は除いて判定する)
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail) {
       newErrors.email = 'メールアドレスを入力してください';
-    } else if (!EMAIL_PATTERN.test(email)) {
+    } else if (!EMAIL_PATTERN.test(trimmedEmail)) {
       newErrors.email = '正しいメールアドレスを入力してください';
     }
 

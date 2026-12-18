@@ -108,6 +108,8 @@ describe('App', () => {
       ['名前が前後の空白を除いて50文字', { name: ` ${'あ'.repeat(50)} ` }],
       ['メールアドレスが最短の形式', { email: 'a@b.c' }],
       ['メールアドレスが記号とサブドメインを含む値', { email: 'taro.yamada+test@mail.example.co.jp' }],
+      ['メールアドレスの前後に半角スペースが付いた値', { email: ' taro@example.com ' }],
+      ['メールアドレスの前後に全角スペースが付いた値', { email: '\u3000taro@example.com\u3000' }],
       ['お問い合わせ内容が10文字', { message: 'あ'.repeat(10) }],
       ['お問い合わせ内容が1000文字', { message: 'あ'.repeat(1000) }],
       ['お問い合わせ内容が前後の空白を除いて1000文字', { message: ` ${'あ'.repeat(1000)} ` }],
