@@ -28,8 +28,8 @@ const goToConfirm = (overrides) => {
   clickButton('確認画面へ')
 }
 
-const goToComplete = () => {
-  goToConfirm()
+const goToComplete = (overrides) => {
+  goToConfirm(overrides)
   clickButton('送信する')
 }
 
@@ -230,6 +230,29 @@ describe('App', () => {
       goToComplete()
 
       expect(logSpy).toHaveBeenCalledExactlyOnceWith('送信データ:', VALID_INPUT)
+    })
+
+    test('前後に空白や改行を付けて送信すると、取り除いた値が送信される', () => {
+      const logSpy = mockConsoleLog()
+      render(<App />)
+
+      goToComplete({
+        name: ` ${VALID_INPUT.name}\u3000`,
+        email: ` ${VALID_INPUT.email} `,
+        message: `\n${VALID_INPUT.message}\n`,
+      })
+
+      expect(logSpy).toHaveBeenCalledExactlyOnceWith('送信データ:', VALID_INPUT)
+    })
+
+    test('お問い合わせ内容の途中に空白や改行があるとき、そのまま送信される', () => {
+      const logSpy = mockConsoleLog()
+      const message = '料金について\n\n教えて ください。'
+      render(<App />)
+
+      goToComplete({ message })
+
+      expect(logSpy).toHaveBeenCalledExactlyOnceWith('送信データ:', { ...VALID_INPUT, message })
     })
   })
 })

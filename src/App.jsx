@@ -59,8 +59,12 @@ function App() {
   };
 
   const handleSubmit = () => {
-    // 送信処理（モック）
-    console.log('送信データ:', { name, email, message });
+    // 送信処理（モック）。前後の空白を取り除いた値を送信する
+    console.log('送信データ:', {
+      name: name.trim(),
+      email: email.trim(),
+      message: message.trim(),
+    });
     setIsSubmitted(true);
   };
 
